@@ -37,9 +37,7 @@ const styles = makeStyles((theme) => ({
   },
 
   tab: {
-    [theme.breakpoints.down('md')]: {
-      minWidth: 90,
-    },
+    minWidth: 90,
   }
 }));
 
