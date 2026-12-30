@@ -91,7 +91,7 @@ function FormDialog(props) {
           if (dismiss) {
             dismiss(res.jsonData);
           } else {
-            onClose(res.jsonData);
+            onClose(res.jsonData, 'update');
           }
         })
         .catch((err) => {
@@ -108,7 +108,7 @@ function FormDialog(props) {
       if (dismiss) {
         dismiss(formData);
       } else {
-        onClose(formData);
+        onClose(formData, 'update');
       }
     }
   }, [dismiss, endpoint, onClose, onError, representedObject]);
@@ -117,7 +117,7 @@ function FormDialog(props) {
   const handleDeleteButtonClick = useCallback(() => {
     setLoading(true);
     onDelete().then(() => {
-      onClose(null);
+      onClose(null, 'delete');
     }).catch((err) => {
       if (onError) {
         onError(err);
