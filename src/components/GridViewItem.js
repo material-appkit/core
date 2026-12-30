@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 
-import PropTypes from 'prop-types';
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo } from 'react';
 
 import Grid from '@material-ui/core/Grid';
 import { makeStyles } from '@material-ui/core/styles';
@@ -21,8 +20,8 @@ const styles = makeStyles((theme) => ({
 
   itemControl: {
     position: 'absolute',
-    right: theme.spacing(1.5),
-    top: theme.spacing(1.5),
+    right: theme.spacing(0.5),
+    top: theme.spacing(0.5),
   },
 
   selectionEnabled: {
@@ -66,7 +65,6 @@ const GridViewItem = React.forwardRef((props, ref) => {
     selectionDisabled,
     selectionMode,
     secondaryActionControl,
-    sizes,
     ...gridItemProps
   } = props;
 
@@ -161,7 +159,6 @@ const GridViewItem = React.forwardRef((props, ref) => {
       className={clsx(classNames)}
       data-id={id}
       ref={ref}
-      {...sizes}
       {...gridItemProps}
     >
       {children}
@@ -178,10 +175,7 @@ const GridViewItem = React.forwardRef((props, ref) => {
 });
 
 
-GridViewItem.propTypes = {
-  ...commonListItemPropTypes,
-  sizes: PropTypes.object.isRequired,
-};
+GridViewItem.propTypes = commonListItemPropTypes;
 
-export default React.memo(GridViewItem);
+export default GridViewItem;
 

@@ -5,8 +5,8 @@ import PropTypes from 'prop-types';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import Alert from '@material-ui/lab/Alert';
+import Box from '@material-ui/core/Box';
 import CircularProgress from '@material-ui/core/CircularProgress';
-import Grid from '@material-ui/core/Grid';
 import LinearProgress from '@material-ui/core/LinearProgress';
 import List from '@material-ui/core/List';
 import Pagination from '@material-ui/lab/Pagination';
@@ -114,7 +114,9 @@ const listViewStyles = makeStyles((theme) => ({
 
   gridView: {
     overflow: 'auto',
-    padding: theme.spacing(1),
+    display: 'grid',
+    gap: theme.spacing(2),
+    padding: theme.spacing(2),
   }
 }));
 
@@ -145,7 +147,7 @@ function ListView(props) {
     filterParamTransformer,
     gridItemComponent,
     gridItemComponentFunc,
-    gridItemSizes,
+    gridItemMinSize,
     itemIdKey,
     itemLinkKey,
     items,
@@ -724,10 +726,7 @@ function ListView(props) {
     const GridItemComponent = gridItemComponentFunc ? gridItemComponentFunc(item) : gridItemComponent;
 
     return (
-      <GridItemComponent
-        {...itemProps(item, itemIndex)}
-        sizes={gridItemSizes}
-      />
+      <GridItemComponent {...itemProps(item, itemIndex)} />
     );
   };
 
@@ -803,22 +802,21 @@ function ListView(props) {
         )}
       </List>
     );
-
   } else {
     const gridViewClassNames = [styles.gridView];
     if (loading) {
       gridViewClassNames.push(classes.listViewLoading);
     }
+    const gridTemplateColumns = `repeat(auto-fill,minmax(min(${gridItemMinSize}px,100%),1fr))`;
     view = (
-      <Grid
-        container
+      <Box
         className={clsx(gridViewClassNames)}
-        spacing={2}
+        style={{ gridTemplateColumns }}
       >
         {renderedItems.map(
           (item, itemIndex) => renderGridItem(item, itemIndex)
         )}
-      </Grid>
+      </Box>
     );
   }
 
@@ -837,7 +835,7 @@ ListView.propTypes = {
   filterParams: PropTypes.object,
   filterParamTransformer: PropTypes.func,
 
-  gridItemSizes: PropTypes.object,
+  gridItemMinSize: PropTypes.number,
 
   items: PropTypes.array,
   itemContextMenuArrangement: PropTypes.func,
@@ -894,7 +892,7 @@ ListView.defaultProps = {
   displaySelectionCount: true,
   emptyListPlaceholderText: 'No items to display',
   filterParams: {},
-  gridItemSizes: { xs: 12, sm: 6, md: 4, lg: 3 },
+  gridItemMinSize: 150,
   items: null,
   itemIdKey: 'uuid',
   listItemDivider: true,
